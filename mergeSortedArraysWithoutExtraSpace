@@ -1,0 +1,35 @@
+def mergeArrays(a, b):
+        # code here
+        
+    a_len, b_len = len(a)-1, len(b)-1
+        
+        ##merge a and b
+        
+    for num in b:
+            a.append(num)
+            
+        # sort a    
+    a.sort()
+    b_idx = 0
+        
+        # separate b
+    for i, value in enumerate(a):
+        
+        if i > a_len:
+            if b_len < 0:
+                break
+            else:
+                b[b_idx] = value
+                b_idx +=1
+                b_len -=1
+                    
+        
+        #separate a
+
+    for i in range(len(a)-1, a_len,-1):
+        if i != a_len:
+            a.pop(i)
+    print(a)
+    print(b)
+
+mergeArrays(a=[2,4,7,10], b=[2,3])

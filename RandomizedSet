@@ -1,0 +1,47 @@
+import random
+
+class RandomizedSet():
+
+    def  __init__(self):
+      self.nums_with_index = {}
+      self.nums = []
+
+    def insert(self, value)->bool:
+       if value in self.nums_with_index:
+          return False
+       
+       self.nums.append(value)
+       self.nums_with_index[value] = len(self.nums)-1
+
+       return True
+          
+    
+    def remove(self, key)->bool:
+       if key not in self.nums_with_index:
+          return False
+       
+       idx = self.nums_with_index[key]
+       last_val = self.nums[-1]
+
+       self.nums[idx] = last_val
+       self.nums_with_index[last_val] = idx
+
+       self.nums.pop()
+       del self.nums_with_index[key]
+       
+       return True
+    
+    def getRandom(self)->int:
+       return random.choice(self.nums)
+
+rs = RandomizedSet()
+
+print("Insert 10:", rs.insert(10))
+print("Insert 10 again:", rs.insert(10)) 
+print("Insert 30:", rs.insert(30))  
+print("Insert 100:", rs.insert(100)) 
+
+print("Remove 20:", rs.remove(20))
+
+print("Random:", rs.getRandom())
+

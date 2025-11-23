@@ -1,0 +1,32 @@
+square = lambda x: x * x
+print(square(5))  # Output: 25
+
+print(type(lambda x: x * x))
+
+
+nums = [1, 2, 3, 4]
+
+# Using map with lambda
+squared = map(lambda x: x ** 2, nums)
+print(list(squared))  # [1, 4, 9, 16]
+
+print(type(map(lambda x: x ** 2, nums)))
+
+
+nums = [1, 2, 3, 4, 5, 6]
+
+even = filter(lambda x: x % 2 == 0, nums)
+print(list(even))  # [2, 4, 6]
+
+
+print(type(filter(lambda x: x % 2 == 0, nums)))
+print(type(square))
+
+
+try:
+    lst = [1,2]
+    print(lst[5])
+except IndexError:
+    print("Index out of range!")
+except Exception as e:
+    print("Something else went wrong:", e)
